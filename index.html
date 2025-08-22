@@ -1,0 +1,79 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    .btn {
+      padding: 18px 50px;
+      font-size: 26px;
+      color: white;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.8);
+    }
+
+    .tulip {
+      position: absolute;
+      bottom: -50px;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      color: #ff69b4;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- زر الدخول -->
+  <button class="btn" onclick="location.href='index2.html'">🦋 click here 🦋</button>
+
+  <script>
+    // إنشاء زهور التوليب المتحركة
+    for (let i = 0; i < 18; i++) {
+      const tulip = document.createElement("div");
+      tulip.className = "tulip";
+      tulip.textContent = "🌷";
+      tulip.style.left = Math.random() * 100 + "vw";
+      tulip.style.animationDuration = 5 + Math.random() * 5 + "s";
+      tulip.style.fontSize = 24 + Math.random() * 10 + "px";
+      document.body.appendChild(tulip);
+    }
+  </script>
+</body>
+</html>
